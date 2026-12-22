@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLITZ | Where talent meets opportunity</title>
+<meta name="description" content="BLITZ by MAISANGO TECHNOLOGIES helps people find sourced career opportunities, prepare applications and build skills for digital work.">
+<meta name="theme-color" content="#10243f">
+<meta property="og:title" content="BLITZ | Where talent meets opportunity">
+<meta property="og:description" content="Find sourced opportunities, prepare with practical guides and apply through official channels.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243f'/%3E%3Cpath d='M20 14h14c8 0 12 4 12 10 0 4-2 7-6 8 5 1 8 4 8 9 0 7-5 11-14 11H20z' fill='%23fff'/%3E%3Cpath d='M40 8l14 0 0 14z' fill='%23e9b65a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="BLITZ home">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10243f"/><path d="M20 14h14c8 0 12 4 12 10 0 4-2 7-6 8 5 1 8 4 8 9 0 7-5 11-14 11H20z" fill="#fff"/><path d="M40 8h14v14z" fill="#e9b65a"/></svg>
+    <span class="brand-text"><strong>BLITZ</strong><small>by MAISANGO TECHNOLOGIES</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+  <nav id="mainNav" aria-label="Main">
+    <a href="#opportunities">Opportunities</a>
+    <a href="#how">How it works</a>
+    <a href="#career">Career centre</a>
+    <a href="#employers">Employers</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#join">Join the community</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Find work you can actually apply for.</h1>
+      <p class="hero-text">BLITZ gathers career opportunities, states who can apply, and sends you to the official application page. Then it helps you get ready.</p>
+      <form class="hero-search" id="heroSearch" role="search">
+        <label class="sr-only" for="heroInput">Search roles</label>
+        <input id="heroInput" type="search" placeholder="Try &ldquo;virtual assistant&rdquo; or &ldquo;data&rdquo;" autocomplete="off">
+        <button class="button button-gold" type="submit">Search roles</button>
+      </form>
+      <p class="hero-links">Popular: <a href="#opportunities" data-quick="AI & Data">AI &amp; Data</a> <a href="#opportunities" data-quick="Administration">Administration</a> <a href="#opportunities" data-quick="Digital Marketing">Digital marketing</a> <a href="#opportunities" data-quick="Graduate">Graduate roles</a></p>
+    </div>
+    <aside class="hero-card" aria-label="What every BLITZ listing includes">
+      <h2>Every listing shows</h2>
+      <ul class="check-list">
+        <li><b>Who can apply</b><span>Country and eligibility, stated up front</span></li>
+        <li><b>Work mode</b><span>Remote, hybrid or on-site</span></li>
+        <li><b>Official link</b><span>You apply on the employer's own page</span></li>
+        <li><b>Source and date</b><span>So you can judge how fresh it is</span></li>
+      </ul>
+      <p class="hero-card-note">No fees to apply. We never guarantee employment or earnings.</p>
+    </aside>
+  </section>
+
+  <section class="section" id="opportunities">
+    <div class="section-heading">
+      <div><h2>Explore opportunities</h2><p>Search by role or skill, then narrow by category and work mode.</p></div>
+      <span class="demo-label">Sample listings</span>
+    </div>
+    <div class="search-row">
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="searchInput" type="search" placeholder="Search roles, skills or categories" aria-label="Search opportunities"></label>
+      <select id="locationFilter" aria-label="Filter by work mode">
+        <option value="all">All work modes</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="On-site">On-site</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort listings"><option value="default">Sort: Featured</option><option value="az">Sort: Title A to Z</option></select>
+    </div>
+    <div class="filters" id="categoryFilters" role="group" aria-label="Categories">
+      <button class="filter active" data-category="All" aria-pressed="true">All</button>
+      <button class="filter" data-category="AI & Data" aria-pressed="false">AI &amp; Data</button>
+      <button class="filter" data-category="Technology" aria-pressed="false">Technology</button>
+      <button class="filter" data-category="Digital Marketing" aria-pressed="false">Digital marketing</button>
+      <button class="filter" data-category="Administration" aria-pressed="false">Administration</button>
+      <button class="filter" data-category="Graduate" aria-pressed="false">Graduate roles</button>
+      <button class="filter filter-saved" id="savedToggle" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="job-grid" id="jobGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <strong>No listings match.</strong>
+      <p>Clear a filter or try a broader word such as &ldquo;assistant&rdquo;.</p>
+      <button class="button button-navy" id="resetBtn" type="button">Clear all filters</button>
+    </div>
+    <p class="disclaimer">These listings are fictional examples used to test the layout. They are not live vacancies.</p>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="section-heading"><div><h2>From search to application</h2><p>Four steps, each one on your side.</p></div></div>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Discover</h3><p>Browse sourced roles and filter by what you can really do.</p></li>
+      <li><span class="step-n">2</span><h3>Prepare</h3><p>Use our guides to sharpen your CV, profile and assessment skills.</p></li>
+      <li><span class="step-n">3</span><h3>Connect</h3><p>Apply through the employer's official channel. Never through us.</p></li>
+      <li><span class="step-n">4</span><h3>Grow</h3><p>Come back for new roles and learning as your skills build.</p></li>
+    </ol>
+  </section>
+
+  <section class="section career-section" id="career">
+    <div class="section-heading"><div><h2>Prepare for the opportunity</h2><p>Practical support for every stage of your career.</p></div></div>
+    <div class="feature-grid">
+      <article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><h3>CV and LinkedIn</h3><p>Present your skills and experience clearly, in the format recruiters expect.</p><ul><li>CV structure that passes screening</li><li>Profile headline and summary</li></ul></article>
+      <article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg><h3>AI and digital work</h3><p>Understand what AI evaluation, data work and remote digital roles involve.</p><ul><li>Role guides and skill lists</li><li>Spotting unrealistic offers</li></ul></article>
+      <article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><h3>Assessment prep</h3><p>Practise structured approaches to applications, tests and interviews.</p><ul><li>Answering with clear examples</li><li>Timed practice habits</li></ul></article>
+    </div>
+  </section>
+
+  <section class="employer-band" id="employers">
+    <div><h2>Hiring? Reach people who are ready.</h2><p>We are preparing an employer submission process. Tell us about your vacancy and we will reply with next steps.</p></div>
+    <a class="button button-gold" href="#employer-form">Send an enquiry</a>
+  </section>
+
+
+  <section class="section contact" id="employer-form">
+    <div class="contact-wrap">
+      <div><h2>Tell us about your vacancy</h2><p>Share a few details and we will reply with next steps. We use your details only to respond to your enquiry. See our <a href="privacy.html">Privacy Policy</a>.</p></div>
+      <form id="employerForm" class="form" novalidate>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Organisation<input name="org" required autocomplete="organization"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+        <label>What are you hiring for?<textarea name="message" rows="4" required></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button button-navy" type="submit">Send enquiry</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="section-heading"><div><h2>Questions, answered</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Does BLITZ charge to apply or find jobs?</summary><p>No. Browsing and applying should never cost you money. Be cautious of any listing that asks for a fee.</p></details>
+      <details><summary>Do I apply on BLITZ?</summary><p>No. Each listing links to the employer's or programme's official page, where you apply directly.</p></details>
+      <details><summary>Will BLITZ get me a job?</summary><p>We cannot guarantee employment or earnings. We help you find real opportunities and prepare better applications.</p></details>
+      <details><summary>How do you check listings?</summary><p>Every live listing will show its source and the date it was checked. Anything we cannot verify will not be published.</p></details>
+    </div>
+  </section>
+
+  <section class="section join-section" id="join">
+    <h2>Move forward with BLITZ.</h2>
+    <p>Join our community for new opportunities and career resources as they are published.</p>
+    <a class="button button-gold" href="https://wa.me/" target="_blank" rel="noopener">Join on WhatsApp</a>
+  </section>
+
+  <section class="section about-section" id="about">
+    <h2>A legacy of value. A future of opportunity.</h2>
+    <p>BLITZ is a career and opportunity platform developed by MAISANGO TECHNOLOGIES. We want opportunity discovery to be clearer, career preparation more practical and useful information easier for everyone to reach.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><strong>BLITZ</strong><small>by MAISANGO TECHNOLOGIES</small><p>Where talent meets opportunity.</p></div>
+    <nav aria-label="Footer"><a href="#opportunities">Opportunities</a><a href="#career">Career centre</a><a href="#employers">Employers</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+  </div>
+  <div class="footer-bottom"><small>&copy; <span id="year"></span> MAISANGO TECHNOLOGIES. All rights reserved.</small></div>
+</footer>
+
+<dialog id="jobDialog" aria-labelledby="dlgTitle">
+  <form method="dialog"><button class="dlg-close" aria-label="Close">&times;</button></form>
+  <p class="job-type" id="dlgTag"></p>
+  <h3 id="dlgTitle"></h3>
+  <p class="job-meta" id="dlgMeta"></p>
+  <p id="dlgSummary"></p>
+  <div class="dlg-note" id="dlgNote"></div>
+  <form method="dialog"><button class="button button-navy">Close</button></form>
+</dialog>
+<script src="jobs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
